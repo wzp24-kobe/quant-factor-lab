@@ -143,12 +143,12 @@ def page_summary():
         st.subheader("分层组合净值")
         p = fig_dir / "03_quantile_nav.png"
         if p.exists():
-            st.image(str(p), use_container_width=True)
+            st.image(str(p), width="stretch")
     with right:
         st.subheader("中性化前后")
         p = fig_dir / "08_neutralize.png"
         if p.exists():
-            st.image(str(p), use_container_width=True)
+            st.image(str(p), width="stretch")
 
     st.subheader("绩效明细")
     st.dataframe(
@@ -163,13 +163,13 @@ def page_summary():
                 "月度胜率": "{:.1%}",
             }
         ),
-        use_container_width=True,
+        width="stretch",
     )
 
     st.subheader("样本内外对比")
     p = fig_dir / "09_sample_split.png"
     if p.exists():
-        st.image(str(p), use_container_width=True)
+        st.image(str(p), width="stretch")
     st.caption("因子方向只用样本内数据确定，样本外原样套用——这条是判断有没有过拟合的关键。")
 
 
@@ -231,7 +231,7 @@ def page_stock():
         )
     st.dataframe(
         pd.DataFrame(rows).style.format({"原始值": "{:.4f}", "在 300 只中的分位": "{:.0%}"}),
-        use_container_width=True,
+        width="stretch",
     )
     st.caption(f"数据截至 {pd.Timestamp(last).date()}")
 

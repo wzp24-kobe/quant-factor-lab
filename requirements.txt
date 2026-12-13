@@ -3,6 +3,4 @@ numpy>=1.26
 scipy>=1.11
 scikit-learn>=1.4
 matplotlib>=3.8
-akshare>=1.16
-streamlit>=1.36
-pytest>=8.0
+streamlit>=1.49

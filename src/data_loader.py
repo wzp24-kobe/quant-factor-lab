@@ -12,7 +12,6 @@ import logging
 import time
 from typing import Iterable
 
-import akshare as ak
 import pandas as pd
 
 from .config import (
@@ -30,6 +29,17 @@ log = logging.getLogger(__name__)
 
 RETRY = 3
 SLEEP = 0.4
+
+
+def _ak():
+    """惰性导入 akshare。
+
+    只有真正需要联网抓数时才引入 akshare（依赖较重），
+    这样只读本地缓存的 Demo / 回测环境无需安装它也能运行。
+    """
+    import akshare  # noqa: PLC0415
+
+    return akshare
 
 
 def to_sina_symbol(code: str) -> str:
@@ -62,6 +72,7 @@ def get_universe() -> pd.DataFrame:
         log.info("成分股读缓存: %d 只", len(df))
         return df
 
+    ak = _ak()
     raw = _retry(ak.index_stock_cons_csindex, symbol=UNIVERSE_INDEX)
     df = raw.rename(columns={"成分券代码": "code", "成分券名称": "name"})[["code", "name"]]
     df["code"] = df["code"].astype(str).str.zfill(6)
@@ -80,6 +91,7 @@ def _fetch_one(code: str) -> pd.DataFrame:
     - 新浪接口在我这里出现过长时间 hang 住不返回的问题；
     - 腾讯接口单只约 0.3~0.9s 稳定返回，且支持前复权。
     """
+    ak = _ak()
     df = _retry(
         ak.stock_zh_a_hist_tx,
         symbol=to_sina_symbol(code),
@@ -176,6 +188,7 @@ def fetch_industry() -> dict[str, str]:
         log.info("行业映射读缓存: %d 只", len(df))
         return dict(zip(df["code"].str.zfill(6), df["industry"]))
 
+    ak = _ak()
     rows, failed = [], []
     for code, name in SW_L1.items():
         try:
@@ -199,6 +212,7 @@ def fetch_index() -> pd.DataFrame:
     if INDEX_FILE.exists():
         return pd.read_csv(INDEX_FILE, parse_dates=["date"])
 
+    ak = _ak()
     raw = _retry(ak.index_zh_daily_sina, symbol=f"sh{BENCHMARK_INDEX}")
     df = raw.rename(columns={"date": "date", "close": "close"})[["date", "close"]].copy()
     df["date"] = pd.to_datetime(df["date"])

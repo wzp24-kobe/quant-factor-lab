@@ -1,0 +1,4 @@
+# 抓数据 / 跑测试才需要（Demo 与回测读取 data/cache 缓存，无需安装）
+-r requirements.txt
+akshare>=1.16
+pytest>=8.0

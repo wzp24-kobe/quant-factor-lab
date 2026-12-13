@@ -8,6 +8,9 @@
 - **代码**：模块化 Python + 13 个单元测试 + 一键复现，报告 100% 由代码生成
 
 ```bash
+pip install -r requirements.txt       # 跑 Demo / 回测所需（仓库已带缓存，无需联网抓数）
+pip install -r requirements-dev.txt   # 需要重新抓数据或跑测试时再加装（含 akshare、pytest）
+
 python scripts/fetch_data.py      # 抓数据（带缓存与断点续跑）
 python scripts/run_pipeline.py    # 跑全流程，生成 12 张图与完整报告
 python -m pytest tests -q         # 13 个单元测试
