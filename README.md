@@ -11,7 +11,10 @@
 python scripts/fetch_data.py      # 抓数据（带缓存与断点续跑）
 python scripts/run_pipeline.py    # 跑全流程，生成 12 张图与完整报告
 python -m pytest tests -q         # 13 个单元测试
+streamlit run app.py              # 交互式 Demo（三个页面）
 ```
+
+线上版本见 [`DEPLOY.md`](DEPLOY.md)：GitHub Pages 放报告，Streamlit Cloud 放可交互 Demo。
 
 ---
 
