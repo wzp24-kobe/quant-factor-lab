@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>多因子量化研究系统 · 作品展示</title>
+<style>
+  :root{
+    --ink:#16213e; --main:#1f3864; --accent:#c00000;
+    --muted:#6b7280; --line:#e5e7eb; --bg:#f7f8fa; --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  header{
+    background:linear-gradient(160deg,#1f3864 0%,#16213e 60%,#0f172a 100%);
+    color:#fff; padding:76px 0 64px; position:relative; overflow:hidden;
+  }
+  header::after{
+    content:""; position:absolute; right:-120px; top:-120px; width:420px; height:420px;
+    border-radius:50%; background:rgba(192,0,0,.18); filter:blur(10px);
+  }
+  .kicker{
+    display:inline-block; font-size:13px; letter-spacing:.16em; text-transform:uppercase;
+    color:#9fb3d1; border:1px solid rgba(255,255,255,.24); border-radius:999px;
+    padding:5px 14px; margin-bottom:22px;
+  }
+  header h1{font-size:34px; line-height:1.35; font-weight:700; letter-spacing:-.01em; max-width:20em}
+  header p.lead{color:#c7d3e6; font-size:16px; margin-top:18px; max-width:44em}
+  header .tags{margin-top:26px; display:flex; flex-wrap:wrap; gap:8px}
+  header .tags span{
+    font-size:12.5px; color:#dbe4f2; background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.14); border-radius:6px; padding:4px 10px;
+  }
+  section{padding:56px 0}
+  section:nth-of-type(even){background:#fff}
+  h2{
+    font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted);
+    font-weight:600; margin-bottom:12px;
+  }
+  h3{font-size:23px; font-weight:700; line-height:1.45; margin-bottom:14px; letter-spacing:-.005em}
+  p{color:#374151; margin-bottom:14px}
+  .metrics{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line);
+    border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-top:8px;
+  }
+  .metric{background:#fff; padding:22px 18px}
+  .metric b{display:block; font-size:26px; font-weight:700; color:var(--main); letter-spacing:-.02em}
+  .metric span{font-size:12.5px; color:var(--muted); display:block; margin-top:4px}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:26px}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:10px; padding:22px;
+  }
+  .card h4{font-size:15.5px; margin-bottom:8px; color:var(--main)}
+  .card p{font-size:14.5px; color:#4b5563; margin:0}
+  figure{margin:0}
+  figure img{
+    width:100%; display:block; border:1px solid var(--line); border-radius:10px; background:#fff;
+  }
+  figcaption{font-size:13px; color:var(--muted); margin-top:10px; text-align:center}
+  .quote{
+    border-left:3px solid var(--accent); background:#fff; padding:18px 22px; border-radius:0 8px 8px 0;
+    color:#374151; font-size:15px; margin:24px 0;
+  }
+  .quote b{color:var(--accent)}
+  table{width:100%; border-collapse:collapse; margin-top:8px; font-size:14.5px}
+  th,td{padding:11px 12px; text-align:left; border-bottom:1px solid var(--line)}
+  th{font-size:12.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; font-weight:600}
+  tr:last-child td{border-bottom:none}
+  td.num{font-variant-numeric:tabular-nums}
+  .cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:8px}
+  .btn{
+    display:inline-block; text-decoration:none; font-size:14.5px; font-weight:600;
+    padding:12px 22px; border-radius:8px; transition:.18s;
+  }
+  .btn-primary{background:var(--main); color:#fff}
+  .btn-primary:hover{background:#16213e}
+  .btn-ghost{border:1px solid #cbd5e1; color:var(--main); background:#fff}
+  .btn-ghost:hover{border-color:var(--main)}
+  footer{
+    padding:38px 0 54px; color:var(--muted); font-size:13px; border-top:1px solid var(--line);
+    background:#fff;
+  }
+  footer p{margin-bottom:6px; font-size:13px; color:var(--muted)}
+  @media (max-width:720px){
+    header{padding:56px 0 46px}
+    header h1{font-size:26px}
+    .metrics{grid-template-columns:1fr 1fr}
+    .grid2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Portfolio · 数据科学与量化研究</div>
+    <h1>把一份 A 股多因子研究，<br>做成可复现的完整数据流水线</h1>
+    <p class="lead">
+      从数据抓取、清洗、因子构建、双重中性化，到 IC 检验、分层回测、样本外验证、交易成本核算，
+      全流程代码化实现：一条命令跑完，输出 12 张图与 12 章研究报告，每一处数字都能追溯到代码。
+    </p>
+    <div class="tags">
+      <span>Python</span><span>pandas / numpy</span><span>scipy</span>
+      <span>matplotlib</span><span>Streamlit</span><span>pytest</span><span>akshare</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>项目概要</h2>
+    <h3>沪深300 成分股 · 8 个价量因子 · 2021–2026 共 71 期回测</h3>
+    <p>
+      数据量 48.5 万行日线、1683 个交易日、300 只股票，外加 5222 只股票的申万一级行业映射。
+      全部结果由 <code>scripts/run_pipeline.py</code> 一键生成，无手工改数。
+    </p>
+    <div class="metrics">
+      <div class="metric"><b>+0.026</b><span>合成因子 Rank IC</span></div>
+      <div class="metric"><b>71 期</b><span>月度调仓回测</span></div>
+      <div class="metric"><b>13</b><span>单元测试全部通过</span></div>
+      <div class="metric"><b>12 张</b><span>自动生成图表</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>三个能直接用的能力</h2>
+    <div class="grid2">
+      <div class="card">
+        <h4>① 数据采集与清洗管线</h4>
+        <p>批量抓取 + 断点续跑 + 落盘缓存；针对复权因子不连续问题，在收益率层面截断异常值后重新累乘价格序列，而不是简单删行——删行会让次日收益继续被污染。</p>
+      </div>
+      <div class="card">
+        <h4>② 因子研究与回测框架</h4>
+        <p>IC / ICIR / t 值检验、分层回测、样本内外切分、换手率与交易成本核算、缓冲带与调仓周期实验，全部封装为可复用函数并配单元测试。</p>
+      </div>
+      <div class="card">
+        <h4>③ 自动化报告与可视化</h4>
+        <p>12 张统一视觉规范的图表 + 12 章结构化报告，Markdown 与单文件 HTML 双版本输出，图片 base64 内嵌，可直接交付给非技术读者。</p>
+      </div>
+      <div class="card">
+        <h4>④ 交互式 Demo</h4>
+        <p>Streamlit 应用可实时切换中性化方式、缓冲带宽度、调仓周期，重跑回测并即时看到净值与换手变化，无需改代码。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>关键结果</h2>
+    <h3>分层组合净值：Q1 到 Q5 收益逐层抬升</h3>
+    <figure>
+      <img src="figures/03_quantile_nav.png" alt="五分层组合净值曲线">
+      <figcaption>2021–2026 五分层等权组合净值（已做行业+市值双重中性化）</figcaption>
+    </figure>
+
+    <div class="quote">
+      <b>这份作品最想说明的不是"赚了多少"，而是把收益拆清楚了。</b><br>
+      多头组合年化 17.5%，但沪深300 成分股<b>等权持有本身</b>年化就有 13.3%（同期市值加权指数 −4.3%）。
+      真正能归因于选股能力的只有 4.6%。很多"高收益"策略报告，就是靠混淆这两笔账做出来的。
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>组合</th><th>年化收益</th><th>夏普</th><th>最大回撤</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>多因子多头（Q5）</td><td class="num">17.5%</td><td class="num">0.63</td><td class="num">−23.8%</td></tr>
+        <tr><td>成分股等权基准</td><td class="num">13.3%</td><td class="num">0.61</td><td class="num">−17.7%</td></tr>
+        <tr><td>沪深300 基准</td><td class="num">−4.3%</td><td class="num">−0.36</td><td class="num">−39.9%</td></tr>
+        <tr><td>超额（相对等权）</td><td class="num">4.6%</td><td class="num">0.27</td><td class="num">−8.6%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>研究深度</h2>
+    <h3>同一批因子，换个交易纪律就换一个结果</h3>
+    <p>
+      换手率不是因子的属性，而是交易纪律的结果。加入"老持仓只要还在前 40% 就继续持有"的缓冲规则后，
+      年换手从 843% 降到 591%，扣费后年化从 14.6% 提升到 <strong>17.1%</strong>；
+      但缓冲带叠在季度调仓上反而让组合变"懒"，净收益回落到 15.3%——交易纪律存在最优点。
+    </p>
+    <figure>
+      <img src="figures/12_strategy_variants.png" alt="不同交易纪律下的净值与成本对比">
+      <figcaption>四种交易纪律的净值曲线与成本侵蚀对比</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>严谨性</h2>
+    <h3>所有能拆穿的检验，都做在了前面</h3>
+    <figure>
+      <img src="figures/09_sample_split.png" alt="样本内外对比">
+      <figcaption>因子方向只用样本内（2021–2024.06）确定，样本外（2024.06–2026.12）原样套用</figcaption>
+    </figure>
+
+    <figure style="margin-top:26px">
+      <img src="figures/11_industry.png" alt="行业中性化体检">
+      <figcaption>申万一级 31 个行业中性化后，合成因子在各行业的平均暴露被压到 0.022 以内</figcaption>
+    </figure>
+
+    <div class="grid2" style="margin-top:26px">
+      <div class="card">
+        <h4>样本外验证</h4>
+        <p>样本外 IC +0.0262，与样本内 +0.0254 同向且未衰减。但报告如实写明：29 期、t=1.33 未达显著，正确说法是"没有被证伪"，而非"已被验证"。</p>
+      </div>
+      <div class="card">
+        <h4>已知局限</h4>
+        <p>幸存者偏差会让年化虚高 3–8 个百分点；换手偏高带来冲击成本；未做涨跌停与停牌的可交易性过滤。这些全部写在报告里，不做遮掩。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>交付物</h2>
+    <h3>可复现的代码、可阅读的报告、可交互的 Demo</h3>
+    <div class="cta">
+      <a class="btn btn-primary" href="report.html" target="_blank" rel="noopener">阅读完整研究报告</a>
+      <a class="btn btn-ghost" href="https://github.com/" target="_blank" rel="noopener">查看源码仓库</a>
+    </div>
+    <p style="margin-top:18px;font-size:14px;color:#6b7280">
+      仓库结构：<code>src/</code> 核心模块 · <code>scripts/</code> 入口 · <code>tests/</code> 单元测试 ·
+      <code>output/</code> 图表与指标 · <code>reports/</code> 自动生成报告 · <code>app.py</code> 交互式 Demo
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>数据来源</strong>：腾讯财经日线、申万行业分类（经 akshare 获取）</p>
+    <p><strong>免责声明</strong>：本项目用于量化研究方法演示与能力展示，不构成任何投资建议。</p>
+  </div>
+</footer>
+
+</body>
+</html>
