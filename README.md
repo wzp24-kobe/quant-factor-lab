@@ -21,7 +21,8 @@ streamlit run app.py              # 交互式 Demo（三个页面）
 
 - **项目主页（成果速览 + 图表）**：https://wzp24-kobe.github.io/quant-factor-lab/
 - **完整研究报告（12 章 / 12 张图）**：https://wzp24-kobe.github.io/quant-factor-lab/report.html
-- **交互式 Demo**：`streamlit run app.py` 本地运行（三个页面：研究结论 / 个股透视 / 策略实验室）
+- **交互式 Demo（在线）**：https://quant-factor-lab-q56sooaqndilprncp5zenr.streamlit.app —— 三个页面：研究结论 / 个股透视 / 策略实验室
+- **本地运行**：`streamlit run app.py`
 
 > `data/cache/` 已附带清洗后的行情、指数与行业映射缓存，克隆后无需重新抓数（约 30 分钟）即可一键复现全部结论。
 
